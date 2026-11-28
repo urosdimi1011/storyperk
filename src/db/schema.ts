@@ -94,6 +94,15 @@ export const storyMentions = pgTable("story_mentions", {
   messageId: text("message_id").notNull().unique(),
   /** CDN link story-ja. Sam sadržaj ne smemo da čuvamo (Meta pravila). */
   storyUrl: text("story_url"),
+  /** Profil gosta sa Instagrama (User Profile API); null ako profil nije pročitan. */
+  followerCount: integer("follower_count"),
+  /** Gost prati lokal (is_user_follow_business). */
+  followsVenue: boolean("follows_venue"),
+  /** Lokal prati gosta (is_business_follow_user). */
+  venueFollows: boolean("venue_follows"),
+  isVerified: boolean("is_verified"),
+  /** Zašto profil nije pročitan (nema pristanka, gost je blokirao lokal, istekao token...). */
+  profileError: text("profile_error"),
   receivedAt: timestamp("received_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

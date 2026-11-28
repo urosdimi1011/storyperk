@@ -58,3 +58,17 @@ Ona idu kroz istu logiku kao webhook, samo umesto DM-a odmah otvaraju kupon.
 3. `META_APP_SECRET` za proveru potpisa.
 4. Lokalu u bazi upisati `ig_user_id` i `ig_access_token` (OAuth povezivanje iz panela je sledeći korak).
 5. Dok aplikacija nema Advanced Access, radi samo za naloge dodate kao Instagram testeri.
+
+### Prvi test sa pravim nalogom
+
+Kad stigne story oznaka, uz korisničko ime čitamo i broj pratilaca gosta, da li prati lokal, da li lokal prati njega
+i da li je nalog verifikovan (`story_mentions`: `follower_count`, `follows_venue`, `venue_follows`, `is_verified`).
+Ako Instagram ne da profil, oznaka se svejedno upisuje, a razlog ostaje u `profile_error`.
+
+Posle prve oznake pogledati red u `story_mentions`:
+
+- `username` i `follower_count` popunjeni: story oznaka daje pristup profilu gosta.
+- `profile_error` popunjen: pročitati poruku (npr. „User consent is required"); gost tada nagradu potvrđuje linkom story-ja.
+- Oznaka sa zaključanog profila: probati kad gost prati lokal i kad lokal prati gosta, pa uporediti `follows_venue` i `venue_follows`.
+
+Posle izmene šeme: `npm run db:push` (lokalno) i `npm run db:push:neon` (produkcija).
