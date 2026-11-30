@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import type { Venue } from "@/db/schema";
 import { verifyFromMention } from "./coupons";
+import { graphFetch } from "./meta";
 
 /** Proverava X-Hub-Signature-256 ("sha256=<hex>") nad sirovim telom zahteva. */
 export function verifySignature(rawBody: string, header: string | null): boolean {
@@ -56,12 +57,9 @@ export type StoryMention = ReturnType<typeof extractStoryMentions>[number];
  */
 async function fetchUsername(venue: Venue, guestIgId: string): Promise<string | null> {
   if (!venue.igAccessToken) return null;
-  const version = process.env.META_GRAPH_VERSION ?? "v23.0";
-  const res = await fetch(`https://graph.instagram.com/${version}/${guestIgId}?fields=username`, {
-    headers: { Authorization: `Bearer ${venue.igAccessToken}` },
-  });
-  if (!res.ok) throw new Error(`Instagram profile ${res.status}: ${await res.text()}`);
-  const data = (await res.json()) as { username?: string };
+  const res = await graphFetch(venue.igAccessToken, `${guestIgId}?fields=username`);
+  if (!res.ok) throw new Error(`Instagram profile ${res.status}: ${JSON.stringify(res.body)}`);
+  const data = res.body as { username?: string };
   return data.username?.toLowerCase() ?? null;
 }
 

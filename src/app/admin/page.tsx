@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { asc, desc, eq } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { LogoLink } from "@/components/brand";
@@ -33,9 +34,14 @@ export default async function AdminPage() {
           <LogoLink href="/admin" />
           <Chip>Admin</Chip>
         </div>
-        <form action={logoutAction}>
-          <button className="text-sm font-semibold underline-offset-4 hover:underline">Odjavi se</button>
-        </form>
+        <div className="flex items-center gap-5">
+          <Link href="/admin/meta-test" className="text-sm font-semibold underline-offset-4 hover:underline">
+            Meta test
+          </Link>
+          <form action={logoutAction}>
+            <button className="text-sm font-semibold underline-offset-4 hover:underline">Odjavi se</button>
+          </form>
+        </div>
       </header>
 
       <LeadsTable leads={leads} />
